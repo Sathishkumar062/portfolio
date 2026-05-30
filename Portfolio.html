@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sathish Kumar | Cloud Engineer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    :root {
+      --bg: #050816;
+      --card: rgba(255,255,255,0.06);
+      --text: #ffffff;
+      --muted: #b4b7c9;
+      --primary: #00c6ff;
+      --secondary: #7b61ff;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+      linear-gradient(rgba(5,8,22,0.88), rgba(5,8,22,0.92)),
+      url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop') center/cover fixed no-repeat;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,198,255,0.18), transparent 70%);
+      top: -200px;
+      left: -150px;
+      z-index: -1;
+      animation: pulse 6s infinite alternate;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(123,97,255,0.18), transparent 70%);
+      bottom: -200px;
+      right: -150px;
+      z-index: -1;
+      animation: pulse 8s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from {
+        transform: scale(1) rotate(0deg);
+      }
+      to {
+        transform: scale(1.2) rotate(20deg);
+      }
+    }
+
+    nav {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(5, 8, 22, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    nav ul li a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1200;
+    }
+
+    .menu-toggle span {
+      width: 28px;
+      height: 3px;
+      border-radius: 20px;
+      background: white;
+      transition: 0.4s ease;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 120px 8% 60px;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 300px;
+      animation: slideLeft 1s ease;
+    }
+
+    .hero-content h3 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.4), transparent 60%);
+      z-index: 0;
+    }
+
+    .hero-content,
+    .hero-image {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 0 25px rgba(0,198,255,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: white;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 280px;
+      display: flex;
+      justify-content: center;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .profile-card {
+      background: rgba(10,15,35,0.55);
+      width: 360px;
+      height: 420px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 30px;
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(0,198,255,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      top: -80px;
+      right: -60px;
+      border-radius: 50%;
+      opacity: 0.3;
+    }
+
+    .profile-card img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid rgba(255,255,255,0.15);
+      margin-bottom: 20px;
+    }
+
+    .profile-card h2 {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    .profile-card span {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes slideLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title h2 {
+      font-size: 2.7rem;
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px;
+      transition: 0.4s ease;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      top: 0;
+      left: 0;
+    }
+
+    .card:hover {
+      border-color: rgba(0,198,255,0.4);
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .card h3 {
+      margin-bottom: 16px;
+      font-size: 1.3rem;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .skill {
+      padding: 14px 22px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .skill:hover {
+      box-shadow: 0 0 20px rgba(0,198,255,0.25);
+      transform: scale(1.08);
+      background: linear-gradient(90deg, rgba(0,198,255,0.2), rgba(123,97,255,0.2));
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 3px;
+      background: rgba(255,255,255,0.1);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -1px;
+    }
+
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      width: 50%;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      right: -9px;
+      background: var(--primary);
+      border-radius: 50%;
+      top: 30px;
+      box-shadow: 0 0 15px var(--primary);
+    }
+
+    .left {
+      left: 0;
+    }
+
+    .right {
+      left: 50%;
+    }
+
+    .right::after {
+      left: -9px;
+    }
+
+    .timeline-content {
+      padding: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .timeline-content h3 {
+      margin-bottom: 10px;
+    }
+
+    .contact-box {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+      background: var(--card);
+      padding: 50px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-box h2 {
+      margin-bottom: 20px;
+      font-size: 2.5rem;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      text-decoration: none;
+      color: white;
+      padding: 14px 22px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s;
+    }
+
+    .contact-links a:hover {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: translateY(-4px);
+    }
+
+    footer {
+      padding: 30px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 80px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .timeline::after {
+        left: 20px;
+      }
+
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 20px;
+      }
+
+      .timeline-item::after {
+        left: 11px;
+      }
+
+      .right {
+        left: 0;
+      }
+
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+
+      nav ul {
+        position: absolute;
+        top: 80px;
+        right: 8%;
+        flex-direction: column;
+        width: 220px;
+        padding: 25px;
+        border-radius: 20px;
+        background: rgba(5, 8, 22, 0.95);
+        border: 1px solid rgba(255,255,255,0.08);
+        backdrop-filter: blur(14px);
+        display: none;
+        gap: 18px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .hero {
+        padding-top: 100px;
+      }
+
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+
+      .profile-card {
+        width: 100%;
+      }
+
+      .contact-box {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Sathish Kumar</div>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul id="mobileMenu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h3>CLOUD ENGINEER</h3>
+      <h1>AWS Cloud Engineer</h1>
+      <p>
+        Cloud Engineer with hands-on knowledge in AWS services including EC2, S3, IAM, VPC, Linux, and cloud infrastructure fundamentals. Focused on building scalable cloud-native solutions, secure architectures, and modern infrastructure environments.
+      </p>
+
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary">Hire Me</a>
+        <a href="#projects" class="btn btn-outline">View Projects</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="profile-card">
+        <div style="text-align:center; padding:20px;">
+          <h2 style="font-size:2rem; margin-bottom:18px;">AWS Cloud Engineer</h2>
+          <p style="color:#b4b7c9; line-height:1.8;">
+            Designing secure AWS infrastructure, automation workflows, scalable cloud deployments, Linux environments, and cloud-native engineering solutions.
+          </p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="about" class="fade-in">
+    <div class="section-title">
+      <h2>About Me</h2>
+      <p>Cloud-focused professional passionate about scalable infrastructure and modern technologies.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Career Objective</h3>
+        <p>
+          To secure a Cloud Application Developer role where I can contribute to cloud-native projects using AWS technologies while continuously improving my technical expertise and industry-level engineering skills.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Professional Summary</h3>
+        <p>
+          Motivated IT professional transitioning into Cloud Engineering with practical exposure to AWS infrastructure, networking concepts, Linux systems, and cloud deployment fundamentals.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>What I Focus On</h3>
+        <p>
+          Cloud Architecture, Secure Infrastructure, AWS Services, Networking Concepts, Linux Administration, Cloud Security, and scalable deployment practices.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="fade-in">
+    <div class="section-title">
+      <h2>Technical Skills</h2>
+      <p>Industry-relevant technologies and cloud engineering capabilities.</p>
+    </div>
+
+    <div class="skills-container">
+      <div class="skill">AWS EC2</div>
+      <div class="skill">AWS S3</div>
+      <div class="skill">IAM</div>
+      <div class="skill">VPC</div>
+      <div class="skill">Linux CLI</div>
+      <div class="skill">Cloud Computing</div>
+      <div class="skill">Networking</div>
+      <div class="skill">Python Basics</div>
+      <div class="skill">Cloud Security</div>
+      <div class="skill">Infrastructure</div>
+      <div class="skill">Problem Solving</div>
+      <div class="skill">Team Collaboration</div>
+      <div class="skill">AWS Global Infrastructure</div>
+      <div class="skill">Cloud Deployment</div>
+      <div class="skill">Linux</div>
+    </div>
+  </section>
+
+  <section id="experience" class="fade-in">
+    <div class="section-title">
+      <h2>Experience & Education</h2>
+      <p>My journey toward becoming a professional cloud engineer.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <h3>AWS Cloud Practitioner Intern</h3>
+          <p><strong>Generation Scope Tech Solution</strong> | Feb 2026 - May 2026</p>
+          <p>
+            Completed cloud infrastructure training and gained practical exposure to AWS services, cloud deployment fundamentals, and infrastructure concepts.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <h3>AWS Cloud Practitioner Essentials</h3>
+          <p><strong>Amazon Web Services</strong> | May 2026</p>
+          <p>
+            Learned EC2, S3, IAM, VPC, pricing models, cloud security, AWS global infrastructure, and shared responsibility model.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <h3>B.Com Computer Applications</h3>
+          <p><strong>Yadava College, Madurai</strong> | CGPA: 7.24</p>
+          <p>
+            Developed a foundation in computer applications, IT systems, and technical problem solving.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="fade-in">
+    <div class="section-title">
+      <h2>Cloud Projects</h2>
+      <p>Industry-standard cloud portfolio concepts and infrastructure solutions.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>AWS VPC Infrastructure Setup</h3>
+        <p>
+          Designed a cloud network architecture with public and private subnets, internet gateway, NAT gateway, route tables, and EC2 deployment.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Secure EC2 Web Server</h3>
+        <p>
+          Configured Linux-based EC2 instances with SSH access, security groups, and scalable deployment fundamentals.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Cloud Storage Management</h3>
+        <p>
+          Implemented AWS S3 cloud storage concepts with secure access permissions and scalable data storage practices.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>IAM Access Control</h3>
+        <p>
+          Built secure identity and access management strategies using IAM users, policies, and role-based permissions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="fade-in">
+    <div class="contact-box">
+      <h2>Let's Build Cloud Solutions Together</h2>
+      <p>
+        Open to Cloud Engineer, AWS Support, Infrastructure, DevOps, and Entry-Level IT opportunities.
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:sathish662200@gmail.com">sathish662200@gmail.com</a>
+        <a href="https://github.com/Sathishkumar062" target="_blank">github.com/Sathishkumar062</a>
+        <a href="https://www.linkedin.com/in/sathishkumar062" target="_blank">linkedin.com/in/sathishkumar062</a>
+        <a href="tel:+919361474124">+91 93614 74124</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 S. Sathish Kumar | Cloud Engineer Portfolio</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    document.querySelectorAll('.fade-in').forEach((el) => {
+      observer.observe(el);
+    });
+
+    const text = "AWS Cloud Engineer";
+    let index = 0;
+
+    function typeEffect() {
+      const target = document.querySelector('.profile-card h2');
+      if(target){
+        target.innerHTML = text.slice(0, index);
+      }
+      index++;
+
+      if(index <= text.length) {
+        setTimeout(typeEffect, 120);
+      }
+    }
+
+    window.onload = () => {
+      typeEffect();
+
+      document.body.style.opacity = '1';
+    };
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
